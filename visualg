@@ -1,0 +1,103 @@
+algoritmo "CadastroFuncionarios"
+
+var
+   funcionarios : vetor[1..10,1..4] de caractere
+   opcao, i, total : inteiro
+   nomeBusca : caractere
+   encontrado : logico
+
+inicio
+
+   total <- 0
+
+   repita
+
+      escreval("===== MENU DO SISTEMA =====")
+      escreval("1 - Cadastrar funcionário")
+      escreval("2 - Pesquisar funcionário pelo nome")
+      escreval("3 - Exibir todos os funcionários")
+      escreval("4 - Sair do programa")
+      escre("Escolha uma opção: ")
+      leia(opcao)
+
+      escolha opcao
+
+         caso 1
+
+            se total < 10 entao
+
+               total <- total + 1
+
+               escre("Nome do funcionário: ")
+               leia(funcionarios[total,1])
+
+               escre("Cargo: ")
+               leia(funcionarios[total,2])
+
+               escre("Salário: ")
+               leia(funcionarios[total,3])
+
+               escre("Data de admissão: ")
+               leia(funcionarios[total,4])
+
+               escreval("Funcionário cadastrado com sucesso!")
+
+            senao
+               escreval("Limite máximo de funcionários atingido!")
+            fimse
+
+         caso 2
+
+            encontrado <- falso
+
+            escre("Digite o nome do funcionário: ")
+            leia(nomeBusca)
+
+            para i de 1 ate total faca
+
+               se funcionarios[i,1] = nomeBusca entao
+
+                  escreval("Funcionário encontrado!")
+                  escreval("Nome: ", funcionarios[i,1])
+                  escreval("Cargo: ", funcionarios[i,2])
+
+                  encontrado <- verdadeiro
+
+               fimse
+
+            fimpara
+
+            se encontrado = falso entao
+               escreval("Nenhum resultado para a pesquisa")
+            fimse
+
+         caso 3
+
+            se total = 0 entao
+               escreval("Nenhum funcionário cadastrado.")
+            senao
+
+               escreval("===== LISTA DE FUNCIONÁRIOS =====")
+
+               para i de 1 ate total faca
+                  escreval("Funcionário ", i)
+                  escreval("Nome: ", funcionarios[i,1])
+                  escreval("Cargo: ", funcionarios[i,2])
+                  escreval("Salário: ", funcionarios[i,3])
+                  escreval("Data de admissão: ", funcionarios[i,4])
+                  escreval("-----------------------------")
+               fimpara
+
+            fimse
+
+         caso 4
+            escreval("Encerrando o programa...")
+
+         outrocaso
+            escreval("Opção inválida!")
+
+      fimescolha
+
+   ate opcao = 4
+
+fimalgoritmo
